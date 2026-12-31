@@ -1,4 +1,4 @@
-[31.12.2026 15:25] Мухаммад1134: const API_KEY = 'ВСТАВЬ_СЮДА_СВОЙ_КЛЮЧ';
+ const API_KEY = 'ВСТАВЬ_СЮДА_СВОЙ_КЛЮЧ';
 const host = 'generativelanguage' + '.googleapis.com';
 const path = '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=';
 const URL = 'https://' + host + path + API_KEY;
@@ -120,7 +120,7 @@ chatForm.addEventListener('submit', async function(event) {
 
     if (text && !currentBase64 && isImageRequest(text)) {
         const loadingMsg = addMessage('Рисую изображение...', 'ai6', null);
-[31.12.2026 15:25] Мухаммад1134: try {
+ try {
             const promptRes = await fetch(URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
