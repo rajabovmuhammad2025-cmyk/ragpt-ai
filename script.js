@@ -1,4 +1,4 @@
- const API_KEY = 'ВСТАВЬ_СЮДА_СВОЙ_КЛЮЧ';
+ const API_KEY = 'AQ.Ab8RN6JQUM8yXtEa8-0KbFl8Efc_1lzQJL5xL_2UM6U7i2Y1BQ';
 const host = 'generativelanguage' + '.googleapis.com';
 const path = '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=';
 const URL = 'https://' + host + path + API_KEY;
