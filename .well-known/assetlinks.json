@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.ragpt_ai.twa",
+        "sha256_cert_fingerprints": ["67:59:52:29:FC:8B:A4:F2:A5:2A:93:34:A8:1C:AE:B3:60:12:5A:77:D5:FC:D4:FA:B2:73:8D:F0:E1:44:D3:9F"]
+      }
+    }]
