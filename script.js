@@ -1,4 +1,7 @@
-const URL='/api/chat'
+[31.12.2026 15:25] Мухаммад1134: const API_KEY = 'ВСТАВЬ_СЮДА_СВОЙ_КЛЮЧ';
+const host = 'generativelanguage' + '.googleapis.com';
+const path = '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=';
+const URL = 'https://' + host + path + API_KEY;
 
 const chatForm = document.getElementById('chatForm');
 const userInput = document.getElementById('userInput');
@@ -37,7 +40,7 @@ function removeImage() {
 }
 
 function clearChat() {
-    chatBox.innerHTML = '<div class="ai6">Чат очищен! Задай новый вопрос или отправь картинку.</div>';
+    chatBox.innerHTML = '<div class="ai6">Чат очищен! Задай вопрос, отправь фото или попроси что-нибудь нарисовать.</div>';
     removeImage();
 }
 
@@ -93,6 +96,14 @@ function attachCopyButton(msgDiv, rawText) {
     msgDiv.appendChild(copyBtn);
 }
 
+function isImageRequest(text) {
+    const lower = text.toLowerCase();
+    const keywords = ['нарисуй', 'сгенерируй фото', 'создай фото', 'сгенерируй картинку', 'создай картинку', 'сгенерируй изображение', 'создай изображение', 'сделай фото', 'покажи фото'];
+    return keywords.some(function(word) {
+        return lower.includes(word);
+    });
+}
+
 chatForm.addEventListener('submit', async function(event) {
     event.preventDefault();
     
@@ -106,6 +117,65 @@ chatForm.addEventListener('submit', async function(event) {
     addMessage(text || 'Что на этом изображении?', 'ai10', currentImgSrc);
     userInput.value = '';
     removeImage();
+
+    if (text && !currentBase64 && isImageRequest(text)) {
+        const loadingMsg = addMessage('Рисую изображение...', 'ai6', null);
+[31.12.2026 15:25] Мухаммад1134: try {
+            const promptRes = await fetch(URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: 'Translate and expand this image generation request into a detailed English prompt (only output the English prompt, nothing else): ' + text
+                        }]
+                    }]
+                })
+            });
+
+            const promptData = await promptRes.json();
+            let engPrompt = text;
+            if (promptData.candidates && promptData.candidates[0].content) {
+                engPrompt = promptData.candidates[0].content.parts[0].text.trim();
+            }
+
+            const seed = Math.floor(Math.random() * 1000000);
+            const imgHost = 'image.pollinations.ai';
+            const imgUrl = 'https://' + imgHost + '/prompt/' + encodeURIComponent(engPrompt) + '?width=768&height=768&nologo=true&seed=' + seed;
+
+            const genImg = document.createElement('img');
+            genImg.className = 'ai17';
+            genImg.alt = text;
+
+            genImg.onload = function() {
+                loadingMsg.innerHTML = '';
+                loadingMsg.appendChild(genImg);
+
+                const caption = document.createElement('div');
+                caption.textContent = 'Готово! Вот изображение по запросу: ' + text;
+                loadingMsg.appendChild(caption);
+
+                const openBtn = document.createElement('a');
+                openBtn.href = imgUrl;
+                openBtn.target = '_blank';
+                openBtn.className = 'ai18';
+                openBtn.style.textDecoration = 'none';
+                openBtn.textContent = 'Открыть / Скачать фото';
+                loadingMsg.appendChild(openBtn);
+
+                chatBox.scrollTop = chatBox.scrollHeight;
+            };
+
+            genImg.onerror = function() {
+                loadingMsg.textContent = 'Не удалось сгенерировать картинку. Попробуй написать запрос иначе.';
+            };
+
+            genImg.src = imgUrl;
+        } catch (error) {
+            loadingMsg.textContent = 'Ошибка генерации: ' + error.message;
+        }
+        return;
+    }
 
     const loadingMsg = addMessage('Думаю...', 'ai6', null);
 
@@ -123,7 +193,9 @@ chatForm.addEventListener('submit', async function(event) {
                 data: currentBase64
             }
         });
-    }try {
+    }
+
+    try {
         const response = await fetch(URL, {
             method: 'POST',
             headers: {
