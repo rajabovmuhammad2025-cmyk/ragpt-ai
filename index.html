@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой ИИ-Помощник</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ai1">
+        <div class="ai2">
+            <h1 class="ai3">ИИ-Помощник</h1>
+            <p class="ai4">Задай любой вопрос или отправь фото</p>
+            <div class="ai11">
+                <button class="ai12" onclick="setTheme('default')">Светлый</button>
+                <button class="ai12" onclick="setTheme('hacker')">Матрица</button>
+                <button class="ai12" onclick="setTheme('cyber')">Киберпанк</button>
+                <button class="ai12" onclick="clearChat()">Очистить</button>
+            </div>
+        </div>
+
+        <div class="ai5" id="chatBox">
+            <div class="ai6">Привет! Я твой ИИ-ассистент. Чем помочь?</div>
+        </div>
+
+        <div class="ai13" id="previewBox" style="display: none;">
+            <img class="ai14" id="previewImg" src="" alt="Предпросмотр">
+            <button class="ai15" type="button" onclick="removeImage()">✕</button>
+        </div>
+
+        <form class="ai7" id="chatForm">
+            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            <button class="ai16" type="button" id="attachBtn" title="Прикрепить фото">📎</button>
+            <input class="ai8" type="text" id="userInput" placeholder="Напиши сообщение...">
+            <button class="ai9" type="submit" id="sendBtn">Отправить</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
